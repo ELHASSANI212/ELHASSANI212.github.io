@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Abdellah El Hassani · AI Engineer, LLMs &amp; Agentic AI</title>
+<meta name="description" content="Abdellah El Hassani, IMT Atlantique engineer specialised in LLMs, RAG, knowledge graphs and agentic AI. Experience at GE HealthCare, SAIRI (Shanghai), IFPEN and INEO Défense.">
+<meta property="og:title" content="Abdellah El Hassani · AI Engineer, LLMs & Agentic AI">
+<meta property="og:description" content="LLMs, RAG, knowledge graphs and AI agents. GE HealthCare · SAIRI Shanghai · IFPEN · First Prize, Huawei Tech Arena 2026.">
+<style>
+  :root {
+    --bg: #f7f8fa;
+    --surface: #ffffff;
+    --text: #1a2230;
+    --muted: #5b6676;
+    --line: #e3e7ee;
+    --accent: #004f90;
+    --accent-soft: #e6eef7;
+    --radius: 14px;
+    --max: 1040px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #0e1218;
+      --surface: #161c25;
+      --text: #e6ebf2;
+      --muted: #9aa6b6;
+      --line: #263041;
+      --accent: #5aa7ee;
+      --accent-soft: #17283b;
+    }
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Nav */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: color-mix(in srgb, var(--bg) 88%, transparent);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+  nav .logo { font-weight: 700; color: var(--text); letter-spacing: -0.01em; }
+  nav ul { display: flex; gap: 22px; list-style: none; font-size: 0.93rem; }
+  nav ul a { color: var(--muted); }
+  nav ul a:hover { color: var(--accent); text-decoration: none; }
+  @media (max-width: 720px) { nav ul { display: none; } }
+
+  /* Hero */
+  .hero { padding: 88px 0 64px; }
+  .tag {
+    display: inline-block; font-size: 0.85rem; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 6px 12px; border-radius: 999px; margin-bottom: 20px;
+  }
+  .hero h1 { font-size: clamp(2.3rem, 5vw, 3.4rem); line-height: 1.1; letter-spacing: -0.02em; }
+  .hero h2 { font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 500; color: var(--muted); margin-top: 12px; }
+  .hero p.lead { max-width: 680px; margin-top: 22px; font-size: 1.08rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 11px 20px; border-radius: 10px; font-weight: 600; font-size: 0.95rem;
+    border: 1px solid var(--accent);
+  }
+  .btn.primary { background: var(--accent); color: #fff; }
+  .btn.ghost { color: var(--accent); }
+  .btn:hover { text-decoration: none; opacity: 0.9; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 48px; }
+  .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+  .stat b { display: block; font-size: 1.5rem; color: var(--accent); letter-spacing: -0.01em; }
+  .stat span { font-size: 0.88rem; color: var(--muted); }
+  @media (max-width: 720px) { .stats { grid-template-columns: repeat(2, 1fr); } }
+
+  /* Sections */
+  section { padding: 56px 0; border-top: 1px solid var(--line); }
+  section > .wrap > h3 {
+    font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.12em;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  section > .wrap > h4 { font-size: 1.7rem; letter-spacing: -0.015em; margin-bottom: 28px; }
+
+  .card {
+    background: var(--surface); border: 1px solid var(--line);
+    border-radius: var(--radius); padding: 24px 26px;
+  }
+  .card + .card { margin-top: 16px; }
+  .card-head { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .card h5 { font-size: 1.12rem; }
+  .card .org { color: var(--muted); font-weight: 500; }
+  .card .meta { color: var(--muted); font-size: 0.9rem; text-align: right; white-space: nowrap; }
+  @media (max-width: 600px) { .card .meta { text-align: left; } }
+  .card ul { margin: 14px 0 0 18px; }
+  .card li { margin-top: 6px; }
+  .card li::marker { color: var(--accent); }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .chip {
+    font-size: 0.8rem; padding: 4px 10px; border-radius: 999px;
+    background: var(--accent-soft); color: var(--accent); font-weight: 500;
+  }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+  .grid2 .card + .card { margin-top: 0; }
+  .badge {
+    display: inline-block; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--accent); margin-bottom: 8px;
+  }
+
+  .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+  .stage { border: 1px dashed var(--line); border-radius: 10px; padding: 14px; font-size: 0.92rem; }
+  .stage b { display: block; color: var(--accent); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  @media (max-width: 700px) { .stages { grid-template-columns: 1fr; } }
+
+  .skills { display: grid; grid-template-columns: 220px 1fr; gap: 14px 24px; }
+  .skills dt { font-weight: 600; }
+  .skills dd { color: var(--muted); }
+  @media (max-width: 640px) { .skills { grid-template-columns: 1fr; gap: 4px; } .skills dd { margin-bottom: 12px; } }
+
+  .contact { text-align: center; }
+  .contact p { color: var(--muted); max-width: 560px; margin: 0 auto; }
+  .contact .actions { justify-content: center; }
+  footer { padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Abdellah El Hassani</a>
+    <ul>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#research">Research</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="wrap">
+    <span class="tag">Open to industrial PhD (CIFRE) &amp; AI engineer roles · France or China</span>
+    <h1>Abdellah El Hassani</h1>
+    <h2>AI Engineer · LLMs, RAG, knowledge graphs &amp; agentic AI</h2>
+    <p class="lead">
+      IMT Atlantique engineering graduate (research track). I build LLM systems that people actually use:
+      a diagnostic assistant for MRI systems at GE HealthCare, LLM fine-tuning in Shanghai,
+      and AI agents that orchestrate tools and know when to hand over to a human.
+    </p>
+    <div class="actions">
+      <a class="btn primary" href="Abdellah_El_Hassani_CV.pdf" download>Download CV (PDF)</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/abdellah-el-hassani-84b918245" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="mailto:elhassani2003abdellah@gmail.com">Email me</a>
+    </div>
+
+    <div class="stats">
+      <div class="stat"><b>82%</b><span>diagnostic accuracy, RAG assistant at GE HealthCare</span></div>
+      <div class="stat"><b>1st Prize</b><span>Huawei Tech Arena France 2026, 300+ teams</span></div>
+      <div class="stat"><b>0.96</b><span>weighted F1, transport mode detection (IFPEN)</span></div>
+      <div class="stat"><b>NetMob 2025</b><span>co-authored poster</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="experience">
+  <div class="wrap">
+    <h3>Experience</h3>
+    <h4>Where I've worked</h4>
+
+    <div class="card">
+      <div class="card-head">
+        <div><h5>Data Scientist, Generative AI · Final-year internship</h5><div class="org">GE HealthCare</div></div>
+        <div class="meta">Buc, France<br>Apr. – Oct. 2026 · 6 months</div>
+      </div>
+      <ul>
+        <li>Research project on <strong>AI-assisted failure diagnosis of MRI systems</strong> from machine logs, error codes and technical documentation, from classical ML to LLM-based systems.</li>
+      </ul>
+      <div class="stages">
+        <div class="stage"><b>Stage 1 · Log classification</b>Benchmarked ML and deep learning methods to identify the failed component, then fine-tuned BERT on machine logs.</div>
+        <div class="stage"><b>Stage 2 · RAG</b>Hybrid retrieval (Sentence Transformers, ChromaDB, BM25) with a local LLM (Qwen2.5-7B via Ollama) to keep data confidential.</div>
+        <div class="stage"><b>Stage 3 · Knowledge graph</b>Graph of components, error codes and repair procedures that grounds answers and makes them traceable to sources.</div>
+      </div>
+      <ul>
+        <li><strong>82% diagnostic accuracy</strong> on component failure detection; the system is <strong>used by the service centre for remote troubleshooting</strong>.</li>
+      </ul>
+      <div class="chips"><span class="chip">RAG</span><span class="chip">Knowledge graphs</span><span class="chip">BERT</span><span class="chip">Qwen2.5</span><span class="chip">Ollama</span><span class="chip">ChromaDB</span><span class="chip">BM25</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><h5>AI Engineer, LLMs · Internship</h5><div class="org">Shanghai Artificial Intelligence Research Institute (SAIRI)</div></div>
+        <div class="meta">Shanghai, China<br>Nov. – Dec. 2025 · 2 months</div>
+      </div>
+      <ul>
+        <li><strong>Fine-tuned LLaMA 3.1 8B with QLoRA</strong> (4-bit quantisation) to rewrite AI-generated text in a natural, human style.</li>
+        <li>Prepared training data from the <strong>HC3 corpus</strong> (24k human/AI text pairs): cleaning, filtering and conversion to instruction-tuning examples in the LLaMA Instruct format.</li>
+        <li>Built the <strong>supervised fine-tuning (SFT) pipeline</strong> with Hugging Face (PEFT, TRL, bitsandbytes): LoRA configuration, memory-efficient 4-bit training, checkpoint management.</li>
+      </ul>
+      <div class="chips"><span class="chip">LLaMA 3.1</span><span class="chip">QLoRA</span><span class="chip">SFT</span><span class="chip">PEFT</span><span class="chip">TRL</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><h5>Research internship · Deep Learning</h5><div class="org">IFP Energies nouvelles (IFPEN)</div></div>
+        <div class="meta">Lyon, France<br>Apr. – Jul. 2025 · 4 months</div>
+      </div>
+      <ul>
+        <li><strong>Transport mode detection</strong> from crowdsourced smartphone GPS data for the Geco Air app, covering <strong>10 transport modes</strong>.</li>
+        <li>End-to-end pipeline: cleaning, interpolation, segmentation, normalisation; handled strong class imbalance with re-sampling and SMOTE.</li>
+        <li>Showed that a state-of-the-art CNN (F1 0.82 on GeoLife) <strong>does not generalise to real-world data</strong> (F1 0.65 on Geco Air).</li>
+        <li>Designed a <strong>hybrid hierarchical classifier</strong> (deep learning + engineered features): <strong>weighted F1 of 0.96</strong>; subway F1 from 0.40 to 0.69, train from 0.60 to 0.88.</li>
+      </ul>
+      <div class="chips"><span class="chip">PyTorch</span><span class="chip">Time series</span><span class="chip">Feature engineering</span><span class="chip">Imbalanced data</span></div>
+    </div>
+
+    <div class="card">
+      <div class="card-head">
+        <div><h5>Industrial project · Deep Learning for RF signal compression</h5><div class="org">INEO Défense, with IMT Atlantique</div></div>
+        <div class="meta">Brest, France<br>Sept. – Dec. 2024 · 4 months</div>
+      </div>
+      <ul>
+        <li>Deep learning compression of baseband RF signals to reduce latency on bandwidth-constrained secure networks. Team of 7; <strong>co-led project management</strong>.</li>
+        <li>Built the dataset from raw IQ recordings (STFT spectrograms, augmentation) and trained a <strong>VQ-VAE</strong> with ResNet residual blocks.</li>
+        <li>Covered compression rates from <strong>73× to 3,276×</strong> with a stable PSNR (21.1 to 20.0 dB).</li>
+      </ul>
+      <div class="chips"><span class="chip">VQ-VAE</span><span class="chip">ResNet</span><span class="chip">Signal processing</span><span class="chip">Team lead</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h3>Projects &amp; awards</h3>
+    <h4>What I build on my own</h4>
+    <div class="grid2">
+      <div class="card">
+        <span class="badge">Ongoing · Agentic AI</span>
+        <h5>AI agent for pharmaceutical assistance</h5>
+        <ul>
+          <li>An AI agent for French-speaking patients that handles <strong>multi-step workflows</strong>, not just single questions.</li>
+          <li><strong>Tool orchestration with LangGraph</strong>: fine-tuned BioBERT for NER (drug names, interaction checks) and RAG over drug leaflets.</li>
+          <li>Focus on reliable decision-making and <strong>escalation to a human</strong> (human-in-the-loop).</li>
+        </ul>
+        <div class="chips"><span class="chip">LangGraph</span><span class="chip">BioBERT</span><span class="chip">RAG</span><span class="chip">Human-in-the-loop</span></div>
+      </div>
+      <div class="card">
+        <span class="badge">First Prize · Huawei Tech Arena France 2026</span>
+        <h5>RoomSense</h5>
+        <ul>
+          <li>Estimating room occupancy from <strong>Wi-Fi CSI data only</strong>, without cameras.</li>
+          <li>Future Network track (Data Communication), <strong>300+ teams</strong>. Team of 4.</li>
+        </ul>
+        <div class="chips"><span class="chip">Deep learning</span><span class="chip">Wi-Fi CSI</span><span class="chip">Privacy-preserving sensing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="research">
+  <div class="wrap">
+    <h3>Research</h3>
+    <h4>Publication</h4>
+    <div class="card">
+      <span class="badge">Poster · NetMob 2025</span>
+      <h5>Evaluating Deep Learning for Transport Mode Detection on Crowdsourced Smartphone GPS Data</h5>
+      <p class="org" style="margin-top:6px">P. Fermé, <strong>A. El Hassani</strong>, A. Pirayre, G. Sabiron · NetMob 2025, Book of Abstracts, pp. 137–138</p>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h3>Education</h3>
+    <h4>Background</h4>
+    <div class="card">
+      <div class="card-head">
+        <div><h5>IMT Atlantique</h5><div class="org">Master of Engineering (Diplôme d'ingénieur), research track</div></div>
+        <div class="meta">Brest, France<br>2023 – 2026</div>
+      </div>
+      <div class="chips"><span class="chip">Advanced ML</span><span class="chip">Efficient Deep Learning</span><span class="chip">NLP</span><span class="chip">Knowledge Processing</span><span class="chip">Computer Vision</span><span class="chip">Diffusion Models</span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h5>University of Michigan – Shanghai Jiao Tong University Joint Institute</h5><div class="org">Exchange programme</div></div>
+        <div class="meta">Shanghai, China<br>2025 – 2026</div>
+      </div>
+      <div class="chips"><span class="chip">Optimization for ML</span><span class="chip">Distributed ML Systems</span><span class="chip">Computational Statistics</span></div>
+    </div>
+    <div class="card">
+      <div class="card-head">
+        <div><h5>Classes préparatoires (CPGE) · MPSI then MP*</h5><div class="org">Intensive mathematics and physics programme</div></div>
+        <div class="meta">Agadir, Morocco<br>2021 – 2023</div>
+      </div>
+      <p style="margin-top:10px;color:var(--muted)">Also: private tutoring in mathematics and computer science for preparatory class students.</p>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h3>Skills</h3>
+    <h4>Toolbox</h4>
+    <div class="card">
+      <dl class="skills">
+        <dt>LLMs &amp; NLP</dt><dd>Hugging Face Transformers, fine-tuning (LoRA, QLoRA, PEFT, TRL), BERT, RAG, embeddings, NER, Ollama</dd>
+        <dt>Agentic AI</dt><dd>LangChain, LangGraph, tool orchestration, MCP (Model Context Protocol), human-in-the-loop</dd>
+        <dt>Knowledge &amp; retrieval</dt><dd>Knowledge graphs, hybrid search (dense + BM25), ChromaDB, Sentence Transformers</dd>
+        <dt>Machine learning</dt><dd>PyTorch, TensorFlow, Scikit-learn, Pandas, NumPy</dd>
+        <dt>Programming &amp; tools</dt><dd>Python, SQL, R, Java, Git, LaTeX, Streamlit, Gradio, AWS (EC2, S3, Athena, SageMaker, Bedrock)</dd>
+        <dt>Certifications</dt><dd>Hugging Face (LLM Fundamentals, AI Agents Fundamentals), Claude Code in Action</dd>
+        <dt>Languages</dt><dd>English (fluent, IELTS Academic), French (fluent), Arabic (native)</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h3>Contact</h3>
+    <h4>Let's talk</h4>
+    <p>I'm looking for an industrial PhD (CIFRE in France or industrial PhD in China) or an AI engineer role on LLMs and AI agents.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:elhassani2003abdellah@gmail.com">elhassani2003abdellah@gmail.com</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/abdellah-el-hassani-84b918245" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn ghost" href="Abdellah_El_Hassani_CV.pdf" download>CV (PDF)</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Abdellah El Hassani</footer>
+
+</body>
+</html>
