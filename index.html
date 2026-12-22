@@ -132,6 +132,35 @@
   .contact p { color: var(--muted); max-width: 560px; margin: 0 auto; }
   .contact .actions { justify-content: center; }
   footer { padding: 28px 0 40px; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+  /* AI twin chat widget */
+  .twin-btn {
+    position: fixed; right: 22px; bottom: 22px; z-index: 50;
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #fff; border: none; cursor: pointer;
+    padding: 13px 18px; border-radius: 999px; font: inherit; font-weight: 600; font-size: 0.95rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  }
+  .twin-btn:hover { opacity: 0.92; }
+  .twin-panel {
+    position: fixed; right: 22px; bottom: 86px; z-index: 50;
+    width: 400px; height: 600px; max-height: calc(100vh - 110px);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 16px;
+    box-shadow: 0 16px 48px rgba(0,0,0,0.22); overflow: hidden;
+    display: none; flex-direction: column;
+  }
+  .twin-panel.open { display: flex; }
+  .twin-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 12px 14px; border-bottom: 1px solid var(--line);
+  }
+  .twin-head b { font-size: 0.95rem; }
+  .twin-head small { display: block; color: var(--muted); font-size: 0.78rem; }
+  .twin-close { background: none; border: none; font-size: 1.4rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px 8px; }
+  .twin-panel iframe { flex: 1; width: 100%; border: 0; background: #fff; }
+  @media (max-width: 520px) {
+    .twin-panel { right: 0; bottom: 0; width: 100%; height: 100%; max-height: none; border-radius: 0; }
+  }
 </style>
 </head>
 <body>
@@ -165,6 +194,7 @@
       <a class="btn ghost" href="https://www.linkedin.com/in/abdellah-el-hassani-84b918245" target="_blank" rel="noopener">LinkedIn</a>
       <a class="btn ghost" href="https://github.com/ELHASSANI212" target="_blank" rel="noopener">GitHub</a>
       <a class="btn ghost" href="mailto:elhassani2003abdellah@gmail.com">Email me</a>
+      <button class="btn ghost" type="button" data-open-twin style="background:none;cursor:pointer;font:inherit;font-weight:600">💬 Ask my AI twin</button>
     </div>
 
     <div class="stats">
@@ -343,6 +373,33 @@
 </section>
 
 <footer>© 2026 Abdellah El Hassani</footer>
+
+
+<button class="twin-btn" type="button" id="twin-toggle" aria-controls="twin-panel" aria-expanded="false">💬 Ask my AI twin</button>
+<div class="twin-panel" id="twin-panel" role="dialog" aria-label="Chat with Abdellah's AI twin">
+  <div class="twin-head">
+    <div><b>Abdellah's AI twin</b><small>An AI that answers about my profile. The first reply can take up to a minute while it wakes up.</small></div>
+    <button class="twin-close" type="button" id="twin-close" aria-label="Close chat">×</button>
+  </div>
+  <iframe id="twin-frame" title="Abdellah's AI twin chatbot" loading="lazy"></iframe>
+</div>
+<script>
+  (function () {
+    var TWIN_URL = "https://abdellah-ai-twin.onrender.com/";
+    var panel = document.getElementById("twin-panel");
+    var frame = document.getElementById("twin-frame");
+    var toggle = document.getElementById("twin-toggle");
+    function setOpen(open) {
+      if (open && !frame.src) frame.src = TWIN_URL; // load (and wake) the bot only when asked
+      panel.classList.toggle("open", open);
+      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+    }
+    toggle.addEventListener("click", function () { setOpen(!panel.classList.contains("open")); });
+    document.getElementById("twin-close").addEventListener("click", function () { setOpen(false); });
+    document.querySelectorAll("[data-open-twin]").forEach(function (b) { b.addEventListener("click", function () { setOpen(true); }); });
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") setOpen(false); });
+  })();
+</script>
 
 </body>
 </html>
