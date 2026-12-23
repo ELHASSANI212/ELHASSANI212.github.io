@@ -1109,7 +1109,7 @@ const LB = (() => {
   const still = matchMedia('(prefers-reduced-motion: reduce)'), narrow = matchMedia('(max-width: 880px)');
   const esc = s => String(s).replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[c]);
 
-  /* id, name, country, region, latitude, longitude, lived there, label, note, photos [file, caption, month taken] */
+  /* id, name, country, region, latitude, longitude, lived there, label, note, photos [file, caption, month taken, part to keep when cropped] */
   const P = [
     ['agadir', 'Agadir', 'Morocco', 'ma', 30.4278, -9.5981, 1, 'Home city', 'My home city, on the Atlantic coast. I also did my two years of preparatory classes here, from 2021 to 2023.', [['agadir-night', 'Agadir at night, from the old kasbah on the hill'], ['agadir-beach', 'Agadir beach at night']]],
     ['tafraout', 'Tafraout', 'Morocco', 'ma', 29.7225, -8.9742, 0, '', '', [['tafraout-palms', 'Palm trees and granite peaks near Tafraout', 'May 2026'], ['tafraout-valley', 'Green valleys around Tafraout, in the Anti-Atlas', 'Feb 2026']]],
@@ -1128,12 +1128,14 @@ const LB = (() => {
     ['lyon', 'Lyon', 'France', 'eu', 45.764, 4.8357, 1, 'Lived here · 2025', 'My home for four months in 2025, during my deep learning internship at IFPEN.', [['lyon-view', 'View over Lyon', 'Jul 2025'], ['lyon-night', 'Lyon at night']]],
     ['strasbourg', 'Strasbourg', 'France', 'eu', 48.5734, 7.7521, 0, '', '', [['strasbourg', 'Strasbourg Cathedral at night']]],
     ['kehl', 'Kehl', 'Germany', 'eu', 48.572, 7.815, 0, '', '', [['kehl', 'Kehl at night, just across the Rhine from Strasbourg']]],
+    ['geneva', 'Geneva', 'Switzerland', 'eu', 46.2044, 6.1432, 0, '', '', [['geneva-jet-deau', "The Jet d'Eau on Lake Geneva", '', '50% 66%']]],
     ['brussels', 'Brussels', 'Belgium', 'eu', 50.8503, 4.3517, 0, '', '', [['brussels', 'The Atomium', 'Apr 2026']]],
     ['amsterdam', 'Amsterdam', 'Netherlands', 'eu', 52.3676, 4.9041, 0, '', '', [['amsterdam', 'A canal in Amsterdam', 'Aug 2026']]],
     ['zaandam', 'Zaandam', 'Netherlands', 'eu', 52.442, 4.8292, 0, '', '', [['zaanse-schans', 'The windmills of Zaanse Schans', 'Aug 2026'], ['zaandam', "Zaandam's stacked green houses", 'Aug 2026']]],
     ['barcelona', 'Barcelona', 'Spain', 'eu', 41.3874, 2.1686, 0, '', '', [['barcelona-sagrada', 'The Sagrada Família', 'Jul 2025'], ['barcelona-glories', 'Torre Glòries lit up at night', 'Jul 2025']]],
+    ['milan', 'Milan', 'Italy', 'eu', 45.4642, 9.19, 0, '', '', [['milan-duomo', 'The Duomo di Milano at night']]],
     ['stockholm', 'Stockholm', 'Sweden', 'eu', 59.3293, 18.0686, 0, '', '', [['stockholm-sunset', 'Sunset over the old town', 'Apr 2026'], ['stockholm-roofs', 'Rooftops at sunset', 'Apr 2026'], ['stockholm-water', 'Stockholm from the water', 'Apr 2026']]],
-    ['shanghai', 'Shanghai', 'China', 'cn', 31.2304, 121.4737, 1, 'Lived here · 2025 – 2026', 'My exchange year at Shanghai Jiao Tong University, which included an LLM internship at SAIRI.', [['shanghai-skyline', 'The Lujiazui skyline at night', 'Sep 2025'], ['shanghai-yu-garden', 'Yu Garden lit up at night', 'Oct 2025'], ['shanghai-yuyuan', 'Lanterns in the Yuyuan bazaar', 'Oct 2025'], ['shanghai-bund', 'Evening crowds on the Bund', 'Sep 2025'], ['shanghai-1000-trees', '1000 Trees at night', 'Nov 2025'], ['shanghai-louis', 'The ship-shaped Louis Vuitton building', 'Nov 2025'], ['shanghai-neon', 'Neon nights in Shanghai', 'Sep 2025']]],
+    ['shanghai', 'Shanghai', 'China', 'cn', 31.2304, 121.4737, 1, 'Lived here · 2025 – 2026', 'My exchange semester at Shanghai Jiao Tong University, during which I also did an LLM internship at SAIRI.', [['shanghai-skyline', 'The Lujiazui skyline at night', 'Sep 2025'], ['shanghai-yu-garden', 'Yu Garden lit up at night', 'Oct 2025'], ['shanghai-yuyuan', 'Lanterns in the Yuyuan bazaar', 'Oct 2025'], ['shanghai-bund', 'Evening crowds on the Bund', 'Sep 2025'], ['shanghai-1000-trees', '1000 Trees at night', 'Nov 2025'], ['shanghai-louis', 'The ship-shaped Louis Vuitton building', 'Nov 2025'], ['shanghai-neon', 'Neon nights in Shanghai', 'Sep 2025']]],
     ['suzhou', 'Suzhou', 'China', 'cn', 31.299, 120.5853, 0, '', '', [['suzhou-taoist', 'At a Taoist temple in Suzhou', 'Oct 2025'], ['suzhou-temple', 'Inside a Buddhist temple', 'Oct 2025'], ['suzhou-church', 'A church in Suzhou', 'Oct 2025']]],
     ['hangzhou', 'Hangzhou', 'China', 'cn', 30.2741, 120.1551, 0, '', '', [['hangzhou', 'Trees standing in the water near Hangzhou', 'Jan 2026']]],
     ['hongkong', 'Hong Kong', 'China', 'cn', 22.3193, 114.1694, 0, '', '', [['hongkong-harbour', 'Victoria Harbour at night', 'Dec 2025'], ['hongkong-peak', 'Hong Kong at night, from the Peak'], ['hongkong-selfie', "Above Hong Kong's high-rises", 'Dec 2025']]],
@@ -1143,13 +1145,14 @@ const LB = (() => {
   ].map(([id, n, c, r, lat, lon, lived, tag, note, ph]) => ({id, n, c, r, lat, lon, lived: !!lived, tag, note, ph}));
   const byId = Object.fromEntries(P.map(p => [p.id, p]));
   /* Photo tour and postcards, roughly in the order I took the photos */
-  const TOUR = 'agadir lyon barcelona essaouira shanghai suzhou hongkong macau kl bangkok hangzhou marrakech tafraout brest nantes brussels stockholm paris etretat honfleur versailles amsterdam zaandam strasbourg kehl tunis carthage sidibousaid hammamet'.split(' ').map(id => byId[id]);
+  const TOUR = 'agadir lyon barcelona essaouira shanghai suzhou hongkong macau kl bangkok hangzhou marrakech tafraout brest nantes brussels stockholm paris etretat honfleur versailles amsterdam zaandam strasbourg kehl geneva milan tunis carthage sidibousaid hammamet'.split(' ').map(id => byId[id]);
   for (const p of P) {
     const ms = p.ph.map(f => f[2]).filter(Boolean), yrs = [...new Set(ms.map(m => m.slice(-4)))].sort();
     p.when = !ms.length ? '' : new Set(ms).size === 1 ? ms[0] : yrs.length === 1 ? yrs[0] : yrs[0] + ' – ' + yrs[yrs.length - 1];
     if (!p.tag) p.tag = 'Visited' + (p.when ? ' · ' + p.when : '');
   }
   const photos = p => p.ph.map(([f, c, m]) => ({src: 'img/' + f + '-s.webp', alt: c, cap: p.n + ' · ' + c + (m ? ' · ' + m : '')}));
+  const focus = f => f[3] ? ' style="object-position:' + f[3] + '"' : '';
 
   /* Web Mercator in a 1000 × 1000 square */
   const SIZE = 1000, RAD = Math.PI / 180;
@@ -1471,7 +1474,9 @@ const LB = (() => {
     const on = !!(tour && sel);
     peek.hidden = !on;
     if (!on) return;
-    peek.querySelector('img').src = 'img/' + sel.ph[0][0] + '-s.webp';
+    const pim = peek.querySelector('img');
+    pim.src = 'img/' + sel.ph[0][0] + '-s.webp';
+    pim.style.objectPosition = sel.ph[0][3] || '';
     peek.querySelector('b').textContent = sel.n;
     peek.querySelector('small').textContent = sel.c;
   }
@@ -1494,7 +1499,7 @@ const LB = (() => {
       panel.innerHTML = '<div class="p-top">' + (tour ? '<button type="button" data-stop>Stop the tour</button>' : '<button type="button" data-back>All places</button>') +
         '<span class="pos">' + (i + 1) + ' / ' + TOUR.length + '</span><button type="button" class="ar" data-step="-1" aria-label="Previous place">‹</button><button type="button" class="ar" data-step="1" aria-label="Next place">›</button></div>' +
         '<p class="p-kind">' + esc(p.tag) + '</p><h3 class="p-name" tabindex="-1">' + esc(p.n) + '</h3><p class="p-sub">' + esc(p.c) + '</p>' + (p.note ? '<p class="p-note">' + esc(p.note) + '</p>' : '') +
-        '<div class="p-pics">' + p.ph.map((f, k) => '<button class="shot" type="button" data-k="' + k + '"><img src="img/' + f[0] + '-s.webp" alt="' + esc(f[1]) + '" decoding="async"></button>').join('') + '</div>';
+        '<div class="p-pics">' + p.ph.map((f, k) => '<button class="shot" type="button" data-k="' + k + '"><img src="img/' + f[0] + '-s.webp" alt="' + esc(f[1]) + '"' + focus(f) + ' decoding="async"></button>').join('') + '</div>';
     }
     panel.scrollTop = keep ? top : 0;
   }
@@ -1521,7 +1526,7 @@ const LB = (() => {
   /* Postcards: one photo per place */
   cards.innerHTML = TOUR.map(p => {
     const s = p.lived ? p.tag.split(' · ')[0] : p.when;
-    return '<button class="pc" type="button" data-p="' + p.id + '"><span class="im"><img src="img/' + p.ph[0][0] + '-s.webp" alt="" loading="lazy" decoding="async"></span><b>' + esc(p.n) + '</b><small>' + esc(p.c + (s ? ' · ' + s : '')) + '</small></button>';
+    return '<button class="pc" type="button" data-p="' + p.id + '"><span class="im"><img src="img/' + p.ph[0][0] + '-s.webp" alt=""' + focus(p.ph[0]) + ' loading="lazy" decoding="async"></span><b>' + esc(p.n) + '</b><small>' + esc(p.c + (s ? ' · ' + s : '')) + '</small></button>';
   }).join('');
   cards.addEventListener('click', e => {
     const b = e.target.closest('.pc');
